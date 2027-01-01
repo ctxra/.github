@@ -10,9 +10,18 @@
 
 ---
 
-Ctxra is a local proxy and CLI that sits between your coding agent and the model API. It meters every request in tokens and dollars, enforces daily and monthly caps, stops runaway tool loops, flags sessions that come back after their prompt cache expired, and hands a structured packet to the next agent instead of re-explaining the whole session.
+A single-binary local proxy that caps Claude Code API spend and stops runaway loops before they burn your bill. Start with `ctxra audit --share` to inspect your last 30 days locally.
 
 **Local-first.** No cloud, no account, no telemetry. Prompts are never stored — the ledger keeps hashes, token counts and cost.
+
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ctxra/ctxra/main/scripts/install.sh | sh
+ctxra audit --share
+```
+
+macOS (Apple silicon, Intel) and Linux x64 (glibc 2.35+). Installs the latest release, [`v0.1.4`](https://github.com/ctxra/ctxra/releases/tag/v0.1.4), to `~/.local/bin`.
 
 ## Measured
 
@@ -26,8 +35,10 @@ Ctxra is a local proxy and CLI that sits between your coding agent and the model
 | Context written to the cache again after 60+ idle minutes | **$146.99 (11.8%)** across 59 returns |
 | Engine overhead, loopback sequential | **85.9 µs** mean · p95 135.4 µs |
 | Throughput, concurrency 64 | **19.3k req/s** |
-| Release binary | **7.0 MiB**, single stripped file (Rust) |
-| Tests on `main` | **121/121** (100 unit · 21 integration) |
+| Release binary (v0.1.4) | **5.8–7.4 MiB**, single stripped Rust file — macOS arm64 5.8 · Intel 6.7 · Linux x64 7.4 MiB |
+| Tests on `main` | **152/152** (127 unit · 25 integration), [CI run 52977145739](https://github.com/ctxra/ctxra/actions/runs/52977145739) |
+| TypeScript tests | **151/151** |
+| Tokens saved | **None yet** — the proxy meters, caps and stops loops; it does not shrink requests |
 
 Conditions, limits and commands to reproduce every number: [`BENCHMARKS.md`](https://github.com/ctxra/ctxra/blob/main/BENCHMARKS.md).
 
@@ -60,4 +71,6 @@ node benchmarks/claude-code-logs.mjs ~/.claude/projects/<folder>...
 
 ## Links
 
-[Live demo](https://ctxra.github.io/ctxra-web/) · [Benchmarks](https://github.com/ctxra/ctxra/blob/main/BENCHMARKS.md) · [Quickstart](https://github.com/ctxra/ctxra/blob/main/docs/quickstart.md)
+[`ctxra/ctxra`](https://github.com/ctxra/ctxra) · [`ctxra/ctxra-web`](https://github.com/ctxra/ctxra-web) · [Live demo](https://ctxra.github.io/ctxra-web/) · [Release v0.1.4](https://github.com/ctxra/ctxra/releases/tag/v0.1.4) · [Benchmarks](https://github.com/ctxra/ctxra/blob/main/BENCHMARKS.md) · [Quickstart](https://github.com/ctxra/ctxra/blob/main/docs/quickstart.md)
+
+<sub>Not affiliated with Anthropic or OpenAI.</sub>
